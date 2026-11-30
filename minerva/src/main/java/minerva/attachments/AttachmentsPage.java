@@ -42,7 +42,7 @@ public class AttachmentsPage extends SPage {
         }
         putHas("attachments", list);
         List<Col> cols = List.of(
-                new Col(n("Filename"), "<a href=\"{{viewlink}}/attachments/{{i.filename}}\" target=\"_blank\">{{i.filename}}</a>").sortable("filename"),
+                Col.si(n("Filename"), "filename", "{{viewlink}}/attachments/{{i.filename}}", "_blank"),
                 new Col(n("Categories"), "{{each j in i.categories}}\n"
                         + "<span class=\"label label-info\">{{j.cat}}</span>\n{{/each}}").sortable("cats"),
                 new Col(n("insertIntoPage"), "{{if i.hasCat1}}${attachment={{i.cat1}}}{{/if}}"),

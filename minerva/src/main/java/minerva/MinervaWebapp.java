@@ -11,6 +11,8 @@ import github.soltaufintel.amalia.timer.Timer;
 import github.soltaufintel.amalia.web.WebApp;
 import github.soltaufintel.amalia.web.builder.WebAppBuilder;
 import github.soltaufintel.amalia.web.config.AppConfig;
+import github.soltaufintel.amalia.web.config.IAppConfig;
+import github.soltaufintel.amalia.web.config.IConfig;
 import github.soltaufintel.amalia.web.route.PingRouteDefinition.PingAction;
 import github.soltaufintel.amalia.web.route.RouteDefinitions;
 import github.soltaufintel.amalia.web.table.TableSortAction;
@@ -416,7 +418,7 @@ public class MinervaWebapp extends RouteDefinitions {
                 .withTemplatesFolders(MinervaWebapp.class, "/templates")
                 .withErrorPage(MinervaErrorPage.class, MinervaError404Page.class)
                 .withInitializer(config -> MinervaOptions.options = new MinervaOptions(MinervaOptions.getConfigFile(MinervaOptions.MAIN_CONFIG, config)))
-                .withInitializer(config -> factory = new MinervaFactory(new MinervaConfig(config)))
+                .withInitializer(config -> factory = new MinervaFactory(new MinervaConfig((IAppConfig) config)))
                 .withInitializer(config -> initGitper(config))
                 .withInitializer(config -> CommentService.services.put(ctx -> ctx.path().startsWith("/sc/"), SeiteCommentService.class))
                 .withInitializer(config -> {
@@ -452,7 +454,7 @@ public class MinervaWebapp extends RouteDefinitions {
         return config;
     }
     
-    private static void initGitper(AppConfig config) {
+    private static void initGitper(IConfig config) {
         Gitper.gitperInterface = new GitperInterface() {
             
             @Override

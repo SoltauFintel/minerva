@@ -20,18 +20,18 @@ public class WorkspacesSO extends MList<WorkspaceSO> implements Workspaces {
     public static final String MINERVA_BRANCH = "minerva";
     private final String userFolder;
 
-    public WorkspacesSO(UserSO user, String userFolder) {
+    public WorkspacesSO(UserSO user, String userDir) {
         super(new WorkspacesComparator());
-        this.userFolder = userFolder;
+        this.userFolder = userDir;
         DirAccess dao = user.dao();
-        List<String> workspaceFolders = dao.getAllFolders(userFolder);
-        workspaceFolders.remove(JournalSO.FOLDER);
-        if (workspaceFolders.isEmpty() || !workspaceFolders.contains("master")) {
-            workspaceFolders.add(0, "master");
+        List<String> workspaceDirs = dao.getAllDirs(userDir);
+        workspaceDirs.remove(JournalSO.FOLDER);
+        if (workspaceDirs.isEmpty() || !workspaceDirs.contains("master")) {
+            workspaceDirs.add(0, "master");
         }
-        WorkspaceSO.info(user.getLogin(), "User folder: " + userFolder + " | User has these workspaces: " + workspaceFolders);
-        for (String branch : workspaceFolders) {
-            add(new WorkspaceSO(user, userFolder, branch));
+        WorkspaceSO.info(user.getLogin(), "User directory: " + userDir + " | User has these workspaces: " + workspaceDirs);
+        for (String branch : workspaceDirs) {
+            add(new WorkspaceSO(user, userDir, branch));
         }
     }
 
@@ -51,7 +51,7 @@ public class WorkspacesSO extends MList<WorkspaceSO> implements Workspaces {
 
     @Override
     public boolean remove(WorkspaceSO workspace) {
-        FileService.deleteFolder(new File(workspace.getFolder()));
+        FileService.deleteDirectory(new File(workspace.getFolder()));
         boolean ret = super.remove(workspace);
         UserSO user = workspace.getUser();
         if (user.getCurrentWorkspace() == workspace) {

@@ -27,8 +27,8 @@ import gitper.movefile.MoveFile;
 public abstract class AbstractDirAccess implements DirAccess {
 
     @Override
-    public List<String> getAllFolders(String folder) {
-        return FileService.listFolders(new File(folder));
+    public List<String> getAllDirs(String dir) {
+        return FileService.listDirs(new File(dir));
     }
 
     @Override

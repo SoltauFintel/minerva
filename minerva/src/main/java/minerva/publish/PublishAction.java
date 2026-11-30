@@ -44,7 +44,7 @@ public class PublishAction extends Action {
             ctx.res.type("application/zip");
             downloadFile(zipFile, ctx);
         }
-        FileService.deleteFolder(sourceFolder);
+        FileService.deleteDirectory(sourceFolder);
     }
     
     private static void downloadFile(File file, Context ctx) {

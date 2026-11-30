@@ -29,7 +29,7 @@ public class GitlabRepository {
     public void pull(Workspace workspace, boolean forceClone) {
         File workspaceFolder = new File(workspace.getFolder());
         if (forceClone) {
-            FileService.deleteFolder(workspaceFolder);
+            FileService.deleteDirectory(workspaceFolder);
             if (workspaceFolder.exists()) {
                 Logger.error("Workspace folder can't be deleted: " + workspaceFolder.getAbsolutePath());
                 throw new RuntimeException("Workspace could not be deleted! Force clone failed.");

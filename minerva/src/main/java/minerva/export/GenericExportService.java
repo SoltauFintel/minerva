@@ -169,7 +169,7 @@ public abstract class GenericExportService {
                 MinervaWebapp.factory().getWorkFolder("export_" + IdGenerator.createId25().toUpperCase()),
                 FileService.getSafeName(name));
         Logger.info("export work folder: " + folder.getAbsolutePath());
-        FileService.deleteFolder(folder); // ensure empty folder
+        FileService.deleteDirectory(folder); // ensure empty folder
         return folder;
     }
 
@@ -222,7 +222,7 @@ public abstract class GenericExportService {
         if (files != null) {
             for (File file : files) {
                 if (file.isDirectory() && file.getName().startsWith("export_")) {
-                    FileService.deleteFolder(file);
+                    FileService.deleteDirectory(file);
                 }
             }
         }

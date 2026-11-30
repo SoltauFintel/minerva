@@ -159,7 +159,7 @@ public class PapierkorbSO {
         moveFiles(new File(folder + "/" + id + "/seite"), new File(bookSO.getFolder()));
         File f = new File(dnPapierkorbJson(id));
         f.delete();
-        FileService.deleteFolder(f.getParentFile());
+        FileService.deleteDirectory(f.getParentFile());
         // Position müsste eigentlich ggf. korrigiert werden. Ich lass das erstmal.
         
         File meta = new File(bookSO.getFolder() + "/" + id + ".meta");
@@ -180,7 +180,7 @@ public class PapierkorbSO {
             dir = dir.getParentFile();
         }
         if (dir.isDirectory()) {
-            FileService.deleteFolder(dir);
+            FileService.deleteDirectory(dir);
         } else {
             Logger.error("Recycle bin entry #" + id + " does not exist! dir: " + dir.getAbsolutePath());
         }
@@ -196,7 +196,7 @@ public class PapierkorbSO {
 
     private Stream<WeggeworfeneSeite> rawlist() {
         MultiPurposeDirAccess dao = new MultiPurposeDirAccess(workspace.dao());
-        return workspace.dao().getAllFolders(folder).stream()
+        return workspace.dao().getAllDirs(folder).stream()
                 .map(dir -> dao.load(dnPapierkorbJson(dir), WeggeworfeneSeite.class));
     }
 }

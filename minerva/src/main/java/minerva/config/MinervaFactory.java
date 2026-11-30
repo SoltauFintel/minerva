@@ -124,7 +124,7 @@ public class MinervaFactory {
     }
     
     public List<String> getLogins() {
-        return FileService.listFolders(new File(config.getWorkspacesFolder()));
+        return FileService.listDirs(new File(config.getWorkspacesFolder()));
     }
     
     public String getFolderInfo() {

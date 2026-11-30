@@ -25,10 +25,10 @@ public interface DirAccess {
     
     /**
      * alle Workspaces ermitteln
-     * @param folder parent folder
-     * @return folder names, without parent path
+     * @param dir parent directory
+     * @return directory names, without parent path
      */
-    List<String> getAllFolders(String folder);
+    List<String> getAllDirs(String dir);
 
     /**
      * Load all files with contents from given folder.

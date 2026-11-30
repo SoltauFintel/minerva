@@ -11,13 +11,13 @@ import github.soltaufintel.amalia.base.StringService;
 import github.soltaufintel.amalia.mail.Mail;
 import github.soltaufintel.amalia.mail.MailSender;
 import github.soltaufintel.amalia.web.action.Escaper;
-import github.soltaufintel.amalia.web.config.AppConfig;
+import github.soltaufintel.amalia.web.config.IAppConfig;
 
 public class MinervaConfig {
-    private final AppConfig config;
+    private final IAppConfig config;
     private final boolean gitlab;
     
-    public MinervaConfig(AppConfig config) {
+    public MinervaConfig(IAppConfig config) {
         this.config = config;
         WebContext.setCookieName(this.config);
         

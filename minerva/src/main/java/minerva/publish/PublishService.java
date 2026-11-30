@@ -45,7 +45,7 @@ public class PublishService {
 
     private File publish(WorkspaceSO workspace) {
         File targetFolder = MinervaWebapp.factory().getWorkFolder("publish");
-        FileService.deleteFolder(targetFolder);
+        FileService.deleteDirectory(targetFolder);
         targetFolder.mkdirs();
         String login = workspace.getUser().getLogin();
         String prefix = login + " | " + workspace.getBranch() + " | ";

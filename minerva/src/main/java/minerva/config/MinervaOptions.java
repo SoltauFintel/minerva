@@ -12,7 +12,7 @@ import java.util.Map;
 import org.pmw.tinylog.Logger;
 
 import github.soltaufintel.amalia.base.FileService;
-import github.soltaufintel.amalia.web.config.AppConfig;
+import github.soltaufintel.amalia.web.config.IConfig;
 
 public class MinervaOptions {
     public static final String MAIN_CONFIG = "main";
@@ -135,11 +135,11 @@ public class MinervaOptions {
         return cat.add(new Option(key, label, type));
     }
     
-    public static File getConfigFile(String name, AppConfig config) {
+    public static File getConfigFile(String name, IConfig config) {
         return new File(getWorkspacesFolder(config), name + "-config.json");
     }
 
-    public static String getWorkspacesFolder(AppConfig config) {
+    public static String getWorkspacesFolder(IConfig config) {
         String ret = config.get(StartRelevantOption.WORKSPACES);
         if (ret == null || ret.trim().length() <= 3) {
             throw new ConfigurationException("Setting 'workspaces' not ok!");

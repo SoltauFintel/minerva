@@ -102,7 +102,7 @@ public class ConfluenceToMinervaMigrationService {
         for (File file : files) {
             if (file.getName().startsWith(".") || file.getName().equals(ExclusionsSO.DN)) {
             } else if (file.isDirectory()) {
-                FileService.deleteFolder(file);
+                FileService.deleteDirectory(file);
                 filenames.add(file.getAbsolutePath().replace("\\", "/").replace(x, ""));
             } else {
                 file.delete();
