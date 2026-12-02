@@ -1147,3 +1147,9 @@ tr.cnticket td {
 small {
     color: grey;
 }
+
+/* mvnrepository.com colors */
+.mvn {
+	background-color: #276BC0;
+	color: #fff;
+}
