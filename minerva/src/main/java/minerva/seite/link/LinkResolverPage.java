@@ -16,6 +16,9 @@ public class LinkResolverPage extends SPage {
 
     @Override
     protected void execute() {
+        if (ctx.queryParam("index") == null) {
+            throw new RuntimeException("Parameter \"index\" wurde nicht angegeben!");
+        }
         int index = Integer.valueOf(ctx.queryParam("index"));
 
         if (isPOST()) {
