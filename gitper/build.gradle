@@ -26,6 +26,6 @@ dependencies {
 
 repositories {
     mavenCentral()
-    maven { url 'https://jitpack.io' }
-    maven { url 'https://www.javaxt.com/maven' }
+    maven { url = 'https://jitpack.io' }
+    maven { url = 'https://www.javaxt.com/maven' }
 }
