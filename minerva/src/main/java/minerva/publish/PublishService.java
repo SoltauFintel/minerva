@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeSet;
 import java.util.stream.Collectors;
 
 import org.pmw.tinylog.Logger;
@@ -24,6 +25,7 @@ import minerva.user.User;
 import ohhtml.toc.HelpKeysForHeading;
 import ohhtml.toc.TocEntry;
 
+// TODO duplicate class name (Export books... vs. Jenkins/Azure)
 public class PublishService {
     private final List<String> langs;
     
@@ -51,13 +53,13 @@ public class PublishService {
         String prefix = login + " | " + workspace.getBranch() + " | ";
         Logger.debug(prefix + "Publishing to " + targetFolder.getAbsolutePath() + " ...");
         // root level
-        TocEntry root = new TocEntry();
+        TocEntry root = newTocEntry();
         root.setTitle("root");
         root.setId("root");
         // language level
         Map<String, TocEntry> langRoot = new HashMap<>();
         for (String lang : langs) {
-            TocEntry langRootPage = new TocEntry();
+            TocEntry langRootPage = newTocEntry();
             langRootPage.setTitle(lang);
             langRootPage.setId(lang);
             root.getSubpages().add(langRootPage);
@@ -68,7 +70,7 @@ public class PublishService {
             if (book.getBook().getType().isPublic()) {
                 Map<String, TocEntry> bookPages = new HashMap<>();
                 for (String lang : langs) {
-                    TocEntry bookPage = new TocEntry();
+                    TocEntry bookPage = newTocEntry();
                     bookPage.setId(book.getBook().getFolder());
                     bookPage.setTitle(book.getBook().getTitle().getString(lang));
                     langRoot.get(lang).getSubpages().add(bookPage);
@@ -129,7 +131,7 @@ public class PublishService {
     }
 
     private TocEntry createTocEntry(SeiteSO seite, String lang) {
-        TocEntry p = new TocEntry(); // needed fields: id,subpages,labels,title,helpKeys
+        TocEntry p = newTocEntry(); // needed fields: id,subpages,labels,title,helpKeys
         p.setId(seite.getId());
         p.setTitle(seite.getSeite().getTitle().getString(lang));
         p.getLabels().addAll(seite.getSeite().getTags());
@@ -151,5 +153,14 @@ public class PublishService {
         }
         p.getLinks().addAll(seite.getSeite().getLinks());
         return p;
+    }
+
+    private TocEntry newTocEntry() {
+        TocEntry ret = new TocEntry(); // AJ will hier Setter haben.
+        ret.setHelpKeys(new ArrayList<>());
+        ret.setLabels(new TreeSet<>());
+        ret.setLinks(new ArrayList<>());
+        ret.setSubpages(new ArrayList<>());
+        return ret;
     }
 }
