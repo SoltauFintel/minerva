@@ -87,12 +87,14 @@ public class UsagesPage extends WPage {
         if ("$NOPAGE".equals(usage.getPageId())) {
             String html = "";
             String lineStart = "+ ";
-            for (List<String> lines : usage.getHelpKeys()) {
-                for (String line : lines) {
-                    html += lineStart + esc(line);
-                    lineStart = "<br>- ";
+            if (usage.getHelpKeys() != null) {
+                for (List<String> lines : usage.getHelpKeys()) {
+                    for (String line : lines) {
+                        html += lineStart + esc(line);
+                        lineStart = "<br>- ";
+                    }
+                    lineStart = "<br>+ ";
                 }
-                lineStart = "<br>+ ";
             }
             return "<a class=\"btn btn-xs btn-default\" href=\"#\" onclick=\"toggleDetails(this);\">No Page</a>"
                     + "<div class=\"detail-text\" style=\"display: none;\">" + html + "</div>";
